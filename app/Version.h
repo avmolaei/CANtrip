@@ -8,7 +8,7 @@
 
 namespace cantrip {
 
-constexpr const char* kVersion = "2.0.0";
+constexpr const char* kVersion = "2.1.0";
 constexpr const char* kCodename = "Nagato";
 
 } // namespace cantrip

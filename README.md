@@ -33,6 +33,10 @@ Several buses in one window, per-bus DBC files, a gateway between buses and
 UDS diagnostics. All of it has been tested in the field on PEAK and Vector
 hardware.
 
+2.1 adds a third kind of adapter: the samtec HS+ Interface, driven straight
+over WinUSB. The box needs samtec's CAN-ISO9141-Tester firmware, installed
+once with samtec's own tools; CANtrip itself loads no samtec software.
+
 ## Running CANtrip
 
 Prebuilt binaries are also published under
