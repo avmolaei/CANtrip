@@ -137,8 +137,10 @@ bool writePcapRecord(FILE* out, const CanFrame& f) {
     return std::fwrite(&rh, sizeof(rh), 1, out) == 1 && std::fwrite(payload, len, 1, out) == 1 && std::fflush(out) == 0;
 }
 
-// PEAK-only transmit path for Send Message (app/MessageSender.cpp is the
-// client side): PCAN-Basic has no equivalent to Vector XL's permission-mask
+// Transmit path for Send Message on backends whose needsTxPipe() is true,
+// PEAK and samtec (app/MessageSender.cpp is the client side). The samtec
+// HS+ is the same story as PEAK below: one USB handle, one owner.
+// PCAN-Basic has no equivalent to Vector XL's permission-mask
 // concept, so a second process/handle can't join a channel this process
 // already initialized (confirmed for real - CAN_Initialize on an
 // already-active channel returns PCAN_ERROR_INITIALIZE). The only handle
@@ -372,11 +374,11 @@ bool runBackendCapture(IAvlabsCanBackend& backend, uint64_t channelId, const std
         return false;
     }
 
-    // Send Message's PEAK transmit path - see createTxPipe()'s comment for
-    // why PEAK needs this and Vector doesn't. Failure is non-fatal: capture
+    // Send Message's transmit path for PEAK and samtec - see createTxPipe()'s
+    // comment for why they need it and Vector doesn't. Failure is non-fatal: capture
     // continues normally, Send Message just won't be able to connect.
     HANDLE txPipe = INVALID_HANDLE_VALUE;
-    if (backend.id() == "peak") {
+    if (backend.needsTxPipe()) {
         txPipe = createTxPipe(interfaceId);
         if (txPipe == INVALID_HANDLE_VALUE) {
             report("could not create transmit pipe (Send Message unavailable this session)");

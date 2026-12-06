@@ -5,6 +5,7 @@
 // and adding one more load attempt below.
 #include "AVlabsCanBackend.h"
 #include "PeakBackend.h"
+#include "SamtecBackend.h"
 #include "VectorBackend.h"
 
 #include <map>
@@ -38,6 +39,9 @@ std::vector<std::unique_ptr<IAvlabsCanBackend>> probeAvailableBackends() {
     }
     if (auto vector = VectorBackend::load(&error)) {
         backends.push_back(std::move(vector));
+    }
+    if (auto samtec = SamtecBackend::load(&error)) {
+        backends.push_back(std::move(samtec));
     }
 
     // Future vendors slot in here the same way, e.g.:

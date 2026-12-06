@@ -49,10 +49,10 @@ bool MessageSender::openPort(const QString& interfaceId, const CanBitrateConfig&
         for (const CanChannelInfo& ch : candidate->enumerateChannels()) {
             if (QString::fromStdString(interfaceIdFor(*candidate, ch)) != interfaceId) continue;
 
-            if (candidate->id() == "peak") {
-                // PCAN-Basic has no listen-only equivalent - a second
-                // handle can't join a channel can2pcap.exe already
-                // initialized. Connect to the named pipe it creates for
+            if (candidate->needsTxPipe()) {
+                // PCAN-Basic has no listen-only equivalent, and the
+                // samtec HS+ serves one USB handle - a second handle
+                // can't join a channel can2pcap.exe already initialized. Connect to the named pipe it creates for
                 // exactly this instead (see extcap/can2pcap.cpp's
                 // createTxPipe()) - it transmits on its own handle.
                 //

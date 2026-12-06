@@ -20,6 +20,9 @@ code alike. The C++ type is `IAvlabsCanBackend` (defined in
    `common/YourVendorBackend.h/.cpp` pair, following `common/PeakBackend.h/
    .cpp` as the reference implementation.
 2. Add one line to `common/CanBackendRegistry.cpp`'s `probeAvailableBackends()`.
+   If the hardware serves only one handle per channel (as PEAK and samtec do),
+   override `needsTxPipe()` to return true so Send Message reaches it through
+   the running capture.
 3. Nothing else changes
 
 

@@ -20,6 +20,7 @@ public:
 
     std::string id() const override { return "peak"; }
     std::string displayName() const override { return "PEAK-System PCAN-Basic"; }
+    bool needsTxPipe() const override { return true; }
 
     std::vector<CanChannelInfo> enumerateChannels() const override;
 

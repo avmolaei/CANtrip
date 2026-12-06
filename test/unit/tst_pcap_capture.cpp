@@ -21,6 +21,7 @@ namespace {
 class FakeBackend : public IAvlabsCanBackend {
 public:
     std::string backendId = "fake";
+    bool txPipe = false;        // behave like PEAK/samtec: one handle per channel
     std::deque<CanFrame> incoming;
     bool endless = false;       // never run out of frames
     bool failInitialize = false;
@@ -32,6 +33,7 @@ public:
     CanFrame lastTransmitted;
 
     std::string id() const override { return backendId; }
+    bool needsTxPipe() const override { return txPipe; }
     std::string displayName() const override { return "Fake backend"; }
     std::vector<CanChannelInfo> enumerateChannels() const override { return {{1, "PCAN-USB FD", true}}; }
 
@@ -248,6 +250,7 @@ private slots:
         std::atomic<bool> stop{false};
         FakeBackend backend;
         backend.backendId = "peak";
+        backend.txPipe = true;
         const std::string interfaceId = "peak_unit_test_" + std::to_string(GetCurrentProcessId());
         std::thread capture([&]() {
             std::string error;

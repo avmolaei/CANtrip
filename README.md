@@ -115,7 +115,8 @@ Instead it reads the hardware and hands the frames to Wireshark's `tshark`,
 talking to hardware through a vendor-neutral interface, **the AVlabs CAN
 backend** ([`common/AVlabsCanBackend.h`](common/AVlabsCanBackend.h)) - one
 bus to sniff them all, with `PeakBackend`/`VectorBackend` as the two
-reference implementations today.
+reference implementations today, and `SamtecBackend` for the samtec HS+
+Interface.
 
 **[Read the full Architecture guide](https://avmolaei.github.io/CANtrip/architecture/overview/)**
 for the complete process diagram, the exact data flow from a bit on the
@@ -165,3 +166,7 @@ project licenses for details.
 Vector, CANalyzer, and CANoe are trademarks of Vector Informatik GmbH.
 CANtrip is an independent, unaffiliated open-source project and is not
 endorsed by or affiliated with Vector Informatik.
+
+samtec and HS+ are trademarks of samtec automotive software & electronics
+GmbH. CANtrip is not affiliated with samtec and ships no samtec software or
+firmware.

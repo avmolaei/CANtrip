@@ -118,6 +118,13 @@ public:
     // real failure.
     virtual bool readFrame(uint64_t channelId, CanFrame* out, std::string* error) = 0;
     virtual bool writeFrame(uint64_t channelId, const CanFrame& frame, std::string* error) = 0;
+
+    // True when the hardware serves only one handle per channel, so a
+    // second port (Send Message while a capture runs) can't join it. The
+    // capture then opens a named pipe and transmits on Send Message's
+    // behalf (see createTxPipe() in PcapCapture.cpp). PEAK and samtec work
+    // this way; Vector XL lets a second port join, so it doesn't.
+    virtual bool needsTxPipe() const { return false; }
 };
 
 // Attempts to load every backend CANtrip knows about. A backend that can't

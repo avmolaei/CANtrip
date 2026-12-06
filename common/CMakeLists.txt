@@ -18,9 +18,15 @@ add_library(cantrip_common STATIC
     PcapCapture.cpp
     PeakBackend.h
     PeakBackend.cpp
+    SamtecBackend.h
+    SamtecBackend.cpp
+    SamtecProtocol.h
+    SamtecProtocol.cpp
     VectorBackend.h
     VectorBackend.cpp
 )
 
 target_include_directories(cantrip_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+# SamtecBackend talks to the HS+ over WinUSB, which ships with Windows.
+target_link_libraries(cantrip_common PUBLIC setupapi winusb)
 cantrip_target_options(cantrip_common)

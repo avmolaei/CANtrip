@@ -40,6 +40,10 @@ public:
   Informatik's `vxlapi64.dll` (XL Driver Library), verified against a
   VN1640A and a VN7640. Classic CAN and CAN FD, with bit timing computed
   by `common/CanBitTiming.h/.cpp`.
+- **`SamtecBackend`** (`common/SamtecBackend.cpp`) drives the samtec HS+
+  Interface directly over WinUSB, with a protocol worked out from USB
+  captures since samtec publishes none. Classic CAN only, one channel per
+  box. See [samtec HS+ Interface](samtec-hsplus.md).
 - **`CanBackendRegistry.cpp`** is the single place that lists every
   backend CANtrip knows about (`probeAvailableBackends()`).
 
